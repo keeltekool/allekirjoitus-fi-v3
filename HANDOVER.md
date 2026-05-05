@@ -50,6 +50,8 @@ allekirjoitus-fi-v3/
 │       ├── allekirjoitus-icon.svg          # Icon mark (SVG)
 │       └── hero-background.png            # Hero section background pattern
 └── docs/
+    ├── WEBSITE_COPY.md                     # All page copy extracted (for editing without touching HTML)
+    ├── DESIGN_SYSTEM.md                    # Colors, typography, components reference
     ├── CONTEXT_SUMMARY.md                  # Design system summary
     └── CONTENT_BRIEF_V2.md                 # Content structure & pricing data
 ```
