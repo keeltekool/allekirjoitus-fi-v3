@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Allekirjoitus</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== METROPOLIS FONT FACES ===== */
+    @font-face {
+      font-family: 'Metropolis';
+      font-style: normal;
+      font-weight: 300;
+      src: url('assets/fonts/Metropolis-Light.otf') format('opentype');
+    }
+    @font-face {
+      font-family: 'Metropolis';
+      font-style: normal;
+      font-weight: 400;
+      src: url('assets/fonts/Metropolis-Regular.otf') format('opentype');
+    }
+    @font-face {
+      font-family: 'Metropolis';
+      font-style: normal;
+      font-weight: 500;
+      src: url('assets/fonts/Metropolis-Medium.otf') format('opentype');
+    }
+    @font-face {
+      font-family: 'Metropolis';
+      font-style: normal;
+      font-weight: 600;
+      src: url('assets/fonts/Metropolis-SemiBold.otf') format('opentype');
+    }
+    @font-face {
+      font-family: 'Metropolis';
+      font-style: normal;
+      font-weight: 700;
+      src: url('assets/fonts/Metropolis-Bold.otf') format('opentype');
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ===== CSS RESET ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      /* Brand Colors */
+      --allekirjoitus-orange: #ef4224;
+      --allekirjoitus-orange-alt: #e23013;
+      --allekirjoitus-orange-hover: #bd2605;
+
+      /* Text Colors */
+      --allekirjoitus-black: #231f20;
+      --allekirjoitus-text: #010101;
+      --text-black: #000000;
+
+      /* Neutral Colors */
+      --allekirjoitus-white: #ffffff;
+      --allekirjoitus-gray: #bebdbd;
+      --allekirjoitus-gray-light: #f2f2f2;
+      --gray-border: #e5e5e5;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+
+      /* Layout */
+      --container-max: 1200px;
+      --container-narrow: 750px;
+    }
+
+    /* ===== BASE STYLES ===== */
+    body {
+      font-family: 'Metropolis', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--allekirjoitus-text);
+      background-color: var(--allekirjoitus-white);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Barlow Condensed', Helvetica, Arial, sans-serif;
+      color: var(--text-black);
+    }
+
+    /* H1 - Hero headline: 78px, weight 500 */
+    h1 {
+      font-size: 78px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    /* H2 Section titles: 51px, weight 500 */
+    h2.section-title {
+      font-size: 51px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    /* H2 About section: 36px, weight 400 */
+    h2.about-title {
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    /* H2 default fallback */
+    h2 {
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    /* H3 Benefits: 30px, weight 400 */
+    h3.benefit-title {
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    /* H3 Pricing card titles: 20px, weight 600 */
+    h3.pricing-title {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .container-narrow {
+      max-width: var(--container-narrow);
+      margin: 0 auto;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background-color: var(--allekirjoitus-white);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0;
+    }
+
+    .logo {
+      flex-shrink: 0;
+    }
+
+    .logo svg {
+      height: 39px;
+      width: 310px;
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav {
+        display: flex;
+      }
+    }
+
+    .nav a {
+      color: var(--text-black);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--allekirjoitus-orange);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .login-btn {
+      background-color: transparent;
+      color: var(--allekirjoitus-orange-alt);
+      border: 2px solid var(--allekirjoitus-orange-alt);
+      border-radius: 40px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .login-btn:hover {
+      background-color: var(--allekirjoitus-orange-alt);
+      color: var(--allekirjoitus-white);
+    }
+
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .lang-switcher a {
+      color: var(--text-black);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .lang-switcher a:hover {
+      color: var(--allekirjoitus-orange);
+    }
+
+    .lang-switcher span {
+      margin: 0 0.5rem;
+      color: var(--gray-400);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero-section {
+      background-color: var(--allekirjoitus-gray-light);
+      background-image: url("assets/brand/hero-background.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 3.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text {
+        order: 1;
+      }
+
+      .hero-image {
+        order: 2;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero-section {
+        padding: 4rem 0 4.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-section {
+        padding: 4.5rem 0 5rem;
+      }
+    }
+
+    .hero-section h1 {
+      margin-bottom: 1.25rem;
+      font-size: 52px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-section h1 {
+        font-size: 62px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-section h1 {
+        font-size: 68px;
+      }
+    }
+
+    .hero-subtitle {
+      font-family: 'Metropolis', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--allekirjoitus-text);
+      max-width: 720px;
+      margin: 0 0 2.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-subtitle {
+        margin: 0 auto 2.5rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero-subtitle {
+        font-size: 22px;
+      }
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-outline {
+      border: 2px solid var(--allekirjoitus-orange-alt);
+      border-radius: 30px;
+      padding: 15px 32px 14px;
+      color: var(--allekirjoitus-orange-alt);
+      background: transparent;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--allekirjoitus-orange-alt);
+      color: var(--allekirjoitus-white);
+    }
+
+    /* Filled small button (alternate style) */
+    .btn-filled-sm {
+      border: 1.6px solid var(--allekirjoitus-orange-alt);
+      border-radius: 30px;
+      padding: 15px 20px 14px;
+      color: var(--allekirjoitus-white);
+      background-color: var(--allekirjoitus-orange-alt);
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-filled-sm:hover {
+      background-color: var(--allekirjoitus-orange-hover);
+      border-color: var(--allekirjoitus-orange-hover);
+    }
+
+    /* Outline small button for pricing cards */
+    .btn-outline-sm {
+      border: 2px solid var(--allekirjoitus-orange-alt);
+      border-radius: 30px;
+      padding: 15px 20px 14px;
+      color: var(--allekirjoitus-orange-alt);
+      background: transparent;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-outline-sm:hover {
+      background-color: var(--allekirjoitus-orange-alt);
+      color: var(--allekirjoitus-white);
+    }
+
+    /* Submit button (forms) */
+    .btn-submit {
+      background-color: var(--allekirjoitus-orange);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 24px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--allekirjoitus-orange-hover);
+    }
+
+    /* Text link button */
+    .btn-text-link {
+      color: var(--allekirjoitus-orange);
+      font-weight: 500;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: color 0.2s ease;
+    }
+
+    .btn-text-link:hover {
+      color: var(--allekirjoitus-orange-hover);
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-white {
+      background-color: var(--allekirjoitus-white);
+    }
+
+    .section-gray {
+      background-color: var(--allekirjoitus-gray-light);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-lead {
+      text-align: center;
+      max-width: 800px;
+      margin: -1.5rem auto 1.5rem;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    /* ===== SERVICE EXPLAINER SECTION ===== */
+    .process-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: stretch;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .process-step {
+      background: var(--allekirjoitus-white);
+      border: 1.6px solid #e5e5e5;
+      border-radius: 16px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .process-step:hover {
+      border-color: var(--allekirjoitus-orange);
+      box-shadow: 0 8px 24px rgba(239, 66, 36, 0.1);
+    }
+
+    .process-number {
+      width: 44px;
+      height: 44px;
+      background-color: var(--allekirjoitus-orange);
+      color: var(--allekirjoitus-white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0 auto 0.75rem;
+      box-shadow: 0 4px 12px rgba(239, 66, 36, 0.3);
+    }
+
+    .process-icon-img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin: 0 auto 0.75rem;
+    }
+
+    .process-step h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 0.5rem;
+    }
+
+    .process-step p {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+
+    .process-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .process-arrow svg {
+      width: 28px;
+      height: 28px;
+      color: var(--allekirjoitus-orange);
+      opacity: 0.6;
+    }
+
+    @media (max-width: 900px) {
+      .process-flow {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        max-width: 340px;
+      }
+
+      .process-arrow {
+        transform: rotate(90deg);
+        padding: 0.25rem 0;
+      }
+
+      .process-arrow svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    .key-points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .key-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.875rem 1rem;
+      background: var(--allekirjoitus-gray-light);
+      border-radius: 10px;
+    }
+
+    .key-point svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--allekirjoitus-orange);
+      margin-top: 1px;
+    }
+
+    .key-point span {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--allekirjoitus-text);
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .key-points {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    /* ===== FEATURE GRID (Enterprise Platform Capabilities) ===== */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-card {
+      background: var(--allekirjoitus-white);
+      border: 1.6px solid #bebebe;
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: left;
+    }
+
+    .feature-card-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      color: var(--allekirjoitus-orange);
+    }
+
+    .feature-card-icon svg {
+      width: 48px;
+      height: 48px;
+      stroke: var(--allekirjoitus-orange);
+    }
+
+    .feature-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-card p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--allekirjoitus-text);
+      margin-bottom: 1rem;
+    }
+
+    .feature-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .feature-card li {
+      font-size: 15px;
+      color: var(--allekirjoitus-text);
+      padding-left: 1.25rem;
+      position: relative;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card li::before {
+      content: "\203A";
+      position: absolute;
+      left: 0;
+      color: var(--allekirjoitus-orange);
+      font-weight: 600;
+    }
+
+    /* ===== FEATURE GRID V2 (New Platform Capabilities) ===== */
+    .feature-grid-v2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem 4rem;
+    }
+    @media (max-width: 768px) {
+      .feature-grid-v2 { grid-template-columns: 1fr; }
+    }
+    .feature-item-v2 {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+    .feature-icon-v2 {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .feature-content-v2 h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: #000;
+      margin-bottom: 0.5rem;
+    }
+    .feature-content-v2 p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #010101;
+      margin-bottom: 0.75rem;
+    }
+    .feature-content-v2 ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .feature-content-v2 li {
+      font-size: 14px;
+      color: #010101;
+      padding-left: 1.25rem;
+      position: relative;
+      margin-bottom: 0.35rem;
+    }
+    .feature-content-v2 li::before {
+      content: "\203A";
+      position: absolute;
+      left: 0;
+      color: #ef4224;
+      font-weight: 600;
+    }
+
+    /* ===== SIGNATURE TYPES & PRICING SECTION ===== */
+
+    /* AES Default Block */
+    .sig-default {
+      background-color: var(--allekirjoitus-white);
+      border: 2px solid var(--allekirjoitus-orange);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .sig-default {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .sig-default-badge {
+      display: inline-block;
+      font-family: 'Metropolis', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background-color: var(--allekirjoitus-orange);
+      color: var(--allekirjoitus-white);
+      margin-bottom: 0.5rem;
+    }
+
+    .sig-default h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 0.35rem;
+    }
+
+    .sig-default p {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.55;
+      max-width: 700px;
+    }
+
+    .sig-default-label {
+      font-family: 'Metropolis', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-500);
+      margin-top: 0.5rem;
+    }
+
+    /* Additional Signature Types (SES/QES) */
+    .sig-additional-label {
+      font-family: 'Metropolis', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+    }
+
+    .sig-additional-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      .sig-additional-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sig-additional-card {
+      background: var(--allekirjoitus-gray-light);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .sig-additional-card .sig-ent-badge {
+      display: inline-block;
+      font-family: 'Metropolis', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background-color: rgba(0,0,0,0.06);
+      color: var(--gray-600);
+      margin-bottom: 0.5rem;
+    }
+
+    .sig-additional-card h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 0.35rem;
+    }
+
+    .sig-additional-card p {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.55;
+    }
+
+    .sig-additional-card.sig-default-card {
+      border-left: 3px solid var(--allekirjoitus-orange);
+    }
+
+    .sig-card-footer {
+      font-family: 'Metropolis', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 0.75rem;
+    }
+
+    .sig-card-footer.default {
+      color: var(--allekirjoitus-orange);
+    }
+
+    .sig-card-footer.addon {
+      color: var(--gray-500);
+    }
+
+    /* Tier Blocks */
+    .tier-block {
+      margin-bottom: 0;
+    }
+
+    .tier-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .tier-header-row h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--text-black);
+    }
+
+    .tier-price-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 40px;
+      font-weight: 500;
+      color: var(--text-black);
+    }
+
+    .tier-price-tag span {
+      font-size: 16px;
+      font-family: 'Metropolis', sans-serif;
+      color: var(--gray-600);
+    }
+
+    .tier-subtitle {
+      font-size: 15px;
+      color: var(--gray-600);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--allekirjoitus-orange);
+    }
+
+    .tier-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .tier-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tier-col h4 {
+      font-family: 'Metropolis', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .tier-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tier-col li {
+      font-size: 15px;
+      color: var(--allekirjoitus-text);
+      padding: 0.3rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .tier-col li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--allekirjoitus-orange);
+      font-weight: 600;
+    }
+
+    .tier-col table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tier-col td {
+      padding: 0.4rem 0;
+      font-size: 15px;
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .tier-col tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tier-col td:last-child {
+      text-align: right;
+      font-weight: 500;
+      padding-left: 1rem;
+    }
+
+    .tier-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .btn-text-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--allekirjoitus-orange-alt);
+      transition: color 0.2s ease;
+    }
+
+    .btn-text-link:hover {
+      color: var(--allekirjoitus-orange-hover);
+    }
+
+    /* Basic Tier Compact */
+    .basic-tier-block {
+      background: var(--allekirjoitus-white);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--gray-border);
+    }
+
+    .basic-tier-header {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--allekirjoitus-orange);
+    }
+
+    .basic-tier-header h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 0.15rem;
+    }
+
+    .basic-tier-header p {
+      font-size: 15px;
+      color: var(--gray-600);
+    }
+
+    .basic-includes-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .basic-includes-bar span {
+      font-size: 13px;
+      color: var(--gray-600);
+      background: var(--allekirjoitus-gray-light);
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .basic-packages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .basic-packages {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .basic-pkg {
+      text-align: center;
+      padding: 1.25rem 1rem;
+      border: 1px solid var(--gray-border);
+      border-radius: 12px;
+    }
+
+    .basic-pkg h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 0.25rem;
+    }
+
+    .basic-pkg .pkg-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 36px;
+      font-weight: 500;
+      color: var(--text-black);
+    }
+
+    .basic-pkg .pkg-price span {
+      font-size: 15px;
+      font-family: 'Metropolis', sans-serif;
+      color: var(--gray-600);
+    }
+
+    .basic-pkg .pkg-detail {
+      font-size: 14px;
+      color: var(--gray-600);
+      margin: 0.25rem 0 1rem;
+    }
+
+    .basic-tier-footer {
+      font-size: 13px;
+      color: var(--gray-500);
+      text-align: center;
+    }
+
+    /* Package Cards (reuse existing styles) */
+
+    /* ===== PRICING SECTION (legacy class support) ===== */
+    .pricing-enterprise {
+      background: var(--allekirjoitus-white);
+      border: 2px solid var(--allekirjoitus-orange);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .pricing-enterprise {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    .pricing-enterprise-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pricing-enterprise-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .pricing-enterprise-title h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 0.15rem;
+    }
+
+    .pricing-enterprise-title .subtitle {
+      font-size: 14px;
+      color: var(--gray-500);
+    }
+
+    .pricing-enterprise-price .amount {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 40px;
+      font-weight: 500;
+      color: var(--text-black);
+    }
+
+    .pricing-enterprise-price .period {
+      font-size: 15px;
+      font-family: 'Metropolis', sans-serif;
+      color: var(--gray-600);
+    }
+
+    .pricing-enterprise-includes ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.5rem;
+    }
+
+    .pricing-enterprise-includes li {
+      font-size: 14px;
+      color: var(--allekirjoitus-text);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .pricing-enterprise-includes li::before {
+      content: "\203A";
+      position: absolute;
+      left: 0;
+      color: var(--allekirjoitus-orange);
+      font-weight: 600;
+    }
+
+    .pricing-enterprise-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 240px;
+      border-left: 1px solid var(--gray-border);
+      padding-left: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .pricing-enterprise-right {
+        border-left: none;
+        border-top: 1px solid var(--gray-border);
+        padding-left: 0;
+        padding-top: 1.5rem;
+      }
+    }
+
+    .pricing-transaction-table h4 {
+      font-family: 'Metropolis', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-transaction-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .pricing-transaction-table td {
+      padding: 0.3rem 0;
+      font-size: 14px;
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .pricing-transaction-table td:last-child {
+      text-align: right;
+      font-weight: 500;
+      padding-left: 1rem;
+    }
+
+    .pricing-transaction-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pricing-enterprise-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Portal Packages */
+    .pricing-portal-section {
+      margin-top: 2rem;
+    }
+
+    .pricing-portal-heading {
+      font-family: 'Metropolis', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-portal-subheading {
+      font-size: 15px;
+      color: var(--allekirjoitus-text);
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .pricing-portal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pricing-portal-card {
+      background: var(--allekirjoitus-white);
+      border: 1.6px solid #bebebe;
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-portal-card h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text-black);
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-portal-card .price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--text-black);
+      margin-bottom: 0.25rem;
+    }
+
+    .pricing-portal-card .price span {
+      font-size: 15px;
+      font-family: 'Metropolis', sans-serif;
+      color: var(--gray-600);
+    }
+
+    .pricing-portal-card .details {
+      font-size: 14px;
+      color: var(--allekirjoitus-text);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .pricing-portal-card .btn-outline-sm {
+      width: 100%;
+    }
+
+    .pricing-footnote {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    /* ===== TECHNICAL ASSURANCE SECTION ===== */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 922px) {
+      .trust-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 544px) {
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .trust-item {
+      text-align: center;
+    }
+
+    .trust-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trust-icon svg {
+      width: 56px;
+      height: 56px;
+      stroke: var(--allekirjoitus-orange);
+    }
+
+    .trust-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--allekirjoitus-text);
+      line-height: 1.4;
+    }
+
+    /* ===== CLIENT LOGOS SECTION ===== */
+    .client-logos {
+      text-align: center;
+    }
+
+    .client-logos-heading {
+      font-family: 'Metropolis', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+    }
+
+    .client-logos-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .client-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .client-logo img {
+      height: 52px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.6;
+      transition: all 0.2s ease;
+      background: transparent;
+      mix-blend-mode: multiply;
+    }
+
+    .client-logo:hover img {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+
+    /* Placeholder logo style */
+    .client-logo-placeholder {
+      height: 40px;
+      padding: 0 1.5rem;
+      background-color: #e5e5e5;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-500);
+      filter: grayscale(100%);
+      opacity: 0.6;
+      transition: all 0.2s ease;
+    }
+
+    .client-logo:hover .client-logo-placeholder {
+      filter: grayscale(0%);
+      opacity: 1;
+      background-color: #d1d1d1;
+    }
+
+    /* ===== FAQ SECTION ===== */
+    .faq-category {
+      font-family: 'Metropolis', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 2.5rem 0 1rem;
+      padding-left: 10px;
+    }
+
+    .faq-category:first-of-type {
+      margin-top: 0;
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 10px;
+      cursor: pointer;
+      font-family: 'Metropolis', Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+    }
+
+    .accordion-header:hover {
+      color: var(--allekirjoitus-orange);
+    }
+
+    .accordion-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--allekirjoitus-text);
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .accordion-item.active .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 10px;
+    }
+
+    .accordion-item.active .accordion-content {
+      max-height: 500px;
+      padding: 0 10px 20px;
+    }
+
+    .accordion-content p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--allekirjoitus-text);
+      margin-bottom: 0.75rem;
+    }
+
+    .accordion-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ===== RESOURCES SECTION ===== */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .resource-card {
+      background-color: var(--allekirjoitus-gray-light);
+      border: 1px solid var(--gray-border);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .resource-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .resource-card-header svg {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      margin-top: 2px;
+    }
+
+    .resource-card h3 {
+      font-family: 'Metropolis', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-black);
+    }
+
+    .resource-card p {
+      font-size: 15px;
+      color: var(--gray-600);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .resource-card .resource-buttons {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .btn-resource {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--text-black);
+      color: var(--allekirjoitus-white);
+      border-radius: 30px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.2s ease;
+      width: fit-content;
+    }
+
+    .btn-resource:hover {
+      background-color: var(--allekirjoitus-orange-alt);
+    }
+
+    .btn-resource svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ===== SK CREDIBILITY SECTION ===== */
+    .sk-credibility {
+      background-color: #1a1a2e;
+      color: var(--allekirjoitus-white);
+      padding: 3.5rem 0;
+    }
+
+    .sk-credibility-inner {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .sk-credibility-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .sk-credibility-text {
+      flex: 1;
+    }
+
+    .sk-credibility-text h2 {
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--allekirjoitus-white);
+      margin-bottom: 1rem;
+    }
+
+    .sk-credibility-text p {
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 600px;
+    }
+
+    .sk-stats {
+      display: flex;
+      gap: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .sk-stats {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    .sk-stat {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      min-width: 150px;
+    }
+
+    .sk-stat-value {
+      font-family: 'Barlow Condensed', Helvetica, Arial, sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--allekirjoitus-white);
+      margin-bottom: 0.25rem;
+    }
+
+    .sk-stat-label {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.3;
+    }
+
+    /* ===== FAQ COLLAPSIBLE ===== */
+    .faq-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 1.25rem 1.5rem;
+      background: var(--allekirjoitus-gray-light);
+      border-radius: 12px;
+      transition: background-color 0.2s ease;
+    }
+
+    .faq-toggle:hover {
+      background: #e8e8e8;
+    }
+
+    .faq-toggle h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-black);
+      margin: 0;
+    }
+
+    .faq-toggle-icon {
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--gray-500);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-collapsible.open .faq-toggle-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-collapsible.open .faq-body {
+      max-height: 3000px;
+    }
+
+    .faq-body .container-narrow {
+      padding-top: 1.5rem;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .section-dark {
+      background-color: #170703;
+    }
+
+    .section-dark h2 {
+      color: var(--allekirjoitus-white);
+    }
+
+    .section-dark p {
+      color: var(--allekirjoitus-white);
+    }
+
+    .section-dark a {
+      color: var(--allekirjoitus-orange);
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .contact-info h2 {
+      margin-bottom: 1.5rem;
+      font-size: 51px;
+      font-weight: 500;
+    }
+
+    .contact-info p {
+      margin-bottom: 1rem;
+    }
+
+    .contact-form-wrapper {
+      background-color: var(--allekirjoitus-gray-light);
+      padding: 2rem;
+      border-radius: 8px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--allekirjoitus-text);
+      margin-bottom: 0.25rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #d1d1d1;
+      border-radius: 4px;
+      background-color: var(--allekirjoitus-white);
+      font-size: 16px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--allekirjoitus-orange);
+    }
+
+    .btn-outline-contact {
+      border: 2px solid var(--allekirjoitus-orange-alt);
+      border-radius: 30px;
+      padding: 15px 20px 14px;
+      color: var(--allekirjoitus-orange-alt);
+      background: transparent;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: block;
+      width: 100%;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-outline-contact:hover {
+      background-color: var(--allekirjoitus-orange-alt);
+      color: var(--allekirjoitus-white);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 2rem 0;
+      background-color: var(--allekirjoitus-white);
+      border-top: 1px solid var(--gray-border);
+      text-align: center;
+    }
+
+    .footer p {
+      font-size: 14px;
+      color: var(--text-black);
+    }
+
+    /* ===== UTILITY CLASSES ===== */
+    .text-center {
+      text-align: center;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ===== RESPONSIVE TYPOGRAPHY ===== */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 48px;
+      }
+
+      h2.section-title {
+        font-size: 36px;
+      }
+
+      h2.about-title {
+        font-size: 28px;
+      }
+
+      h3.benefit-title {
+        font-size: 24px;
+      }
+
+      .hero-subtitle {
+        font-size: 17px;
+      }
+
+      .pricing-enterprise {
+        padding: 2rem;
+      }
+
+      .pricing-enterprise-price .amount {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip to content link -->
+  <a href="#content" class="sr-only">Skip to content</a>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <!-- Logo -->
+        <a href="/" class="logo">
+          <svg viewBox="0 0 922.42 115.2" xmlns="http://www.w3.org/2000/svg">
+            <style>.cls-1{fill:#ef4224}.cls-2{fill:#ee3f23;fill-rule:evenodd}.cls-3{fill:#231f20}.cls-4{fill:#bebdbd}</style>
+            <path class="cls-1" d="m11.75,93.62c-2.04,0-4.06-.57-5.99-1.71C-.26,88.33-.48,81.07.36,77.22c.33-2.05,3.19-16.03,19.58-19.68,3.03-.67,6.3-1.36,9.58-2.01C38.79,34.77,51.96,6.78,52.13,6.42c.68-1.45,2.14-2.38,3.74-2.38q3.21,0,14.33,32.82c5.09,15.01,10.13,30.02,10.13,30.02.73,2.17-.44,4.51-2.61,5.24-2.17.73-4.51-.44-5.24-2.61-5.4-16.1-12.88-38.23-17.12-50.51-4.07,8.73-10.4,22.36-15.92,34.58,8.54-1.6,15.33-2.76,15.45-2.78,2.26-.39,4.39,1.13,4.77,3.39.38,2.25-1.13,4.39-3.38,4.77-.14.02-10.07,1.71-20.96,3.83-1.82,4.1-3.41,7.78-4.63,10.71-4.66,11.23-9.69,17.61-15.39,19.51-1.17.39-2.37.58-3.55.58m13.65-28.8c-1.25.27-2.48.53-3.68.8-11.56,2.57-13.15,12.51-13.21,12.93-.02.11-.04.26-.07.37,0,.01-.88,4.44,1.53,5.87,1.24.74,2.1.6,2.7.4,1.47-.49,5.42-2.91,10.36-14.83.68-1.64,1.47-3.5,2.36-5.54"/>
+            <path class="cls-2" d="m87.8,85.29c0-2.92-2.37-5.28-5.28-5.28s-5.28,2.37-5.28,5.28,2.36,5.28,5.28,5.28,5.28-2.37,5.28-5.28"/>
+            <path class="cls-3" d="m148.63,81.57c2.23,0,3.34,1.14,3.34,3.41v1.61c0,2.19-1.11,3.29-3.34,3.29h-39.01c-2.35,0-3.52-1.13-3.52-3.4V7.57c0-2.31,1.13-3.46,3.4-3.46h2.57c2.19,0,3.28,1.16,3.28,3.46v74.01h33.27Z"/>
+            <path class="cls-3" d="m210.81,81.57c2.23,0,3.34,1.14,3.34,3.41v1.61c0,2.19-1.11,3.29-3.34,3.29h-39.01c-2.35,0-3.52-1.13-3.52-3.4V7.57c0-2.31,1.13-3.46,3.4-3.46h2.57c2.19,0,3.28,1.16,3.28,3.46v74.01h33.27Z"/>
+            <path class="cls-3" d="m277.17,81.57c2.19,0,3.28,1.14,3.28,3.41v1.61c0,2.19-1.1,3.29-3.28,3.29h-43.19c-2.35,0-3.52-1.13-3.52-3.4V7.69c0-2.39,1.17-3.58,3.52-3.58h41.93c2.23,0,3.35,1.16,3.35,3.46v1.55c0,2.23-1.11,3.35-3.35,3.35h-36.2v28.85h33.03c2.27,0,3.4,1.1,3.4,3.29v1.61c0,2.27-1.14,3.4-3.4,3.4h-33.03v31.96h37.45Z"/>
+            <path class="cls-3" d="m312.6,86.47c0,2.27-1.1,3.41-3.29,3.41h-2.57c-2.27,0-3.4-1.14-3.4-3.41V7.69c0-2.31,1.13-3.46,3.4-3.46h2.57c2.19,0,3.29,1.16,3.29,3.46v34.58h12.48l20.91-34.94c1.08-2.07,2.71-3.11,4.9-3.11h2.93c1.16,0,1.95.34,2.39,1.02.44.68.42,1.53-.06,2.57l-23,38.17,28.25,40.74c.52.92.57,1.67.15,2.27-.42.6-1.21.9-2.36.9h-2.93c-2.35,0-4.1-1.02-5.26-3.05l-24.97-36.2h-13.44v35.84Z"/>
+            <path class="cls-3" d="m389.59,86.47c0,2.27-1.1,3.41-3.29,3.41h-2.57c-2.27,0-3.4-1.14-3.4-3.41V7.57c0-2.31,1.13-3.46,3.4-3.46h2.57c2.19,0,3.29,1.16,3.29,3.46v78.91Z"/>
+            <path class="cls-3" d="m423.16,86.47c0,2.27-1.1,3.4-3.29,3.4h-2.57c-2.27,0-3.4-1.14-3.4-3.4V7.69c0-2.39,1.17-3.58,3.52-3.58h30.46c6.41,0,11.68,1.72,15.8,5.17,4.13,3.45,6.18,7.64,6.18,12.58v17.74c0,3.74-1.54,7.23-4.63,10.45-3.09,3.23-6.88,5.18-11.38,5.85l14.69,29.93c.44,1.19.43,2.17-.03,2.93-.46.76-1.27,1.14-2.42,1.14h-2.09c-1.4,0-2.48-.33-3.25-.98-.78-.66-1.44-1.58-2-2.78l-14.45-29.15h-21.15v29.51Zm37.45-62.9c0-3.34-1.3-6.01-3.91-8-2.61-1.99-5.89-2.99-9.83-2.99h-23.71v36.08h24.97c3.43,0,6.36-1.05,8.81-3.17,2.45-2.11,3.67-4.64,3.67-7.59v-14.34Z"/>
+            <path class="cls-3" d="m495.02,7.69c0-2.31,1.11-3.46,3.34-3.46h2.57c2.27,0,3.4,1.16,3.4,3.46v84.4c0,6.97-2.27,12.57-6.81,16.78-4.54,4.22-10.29,6.33-17.26,6.33h-2.21c-2.15,0-3.23-1.05-3.23-3.17v-1.97c0-2.03.96-3.05,2.87-3.05h2.03c4.3,0,7.92-1.41,10.87-4.24,2.95-2.83,4.42-6.39,4.42-10.69V7.69Z"/>
+            <path class="cls-3" d="m585.63,71.9c0,5.14-1.97,9.54-5.91,13.2-3.94,3.66-8.94,5.49-14.99,5.49h-16.31c-6.17,0-11.28-1.83-15.32-5.49-4.04-3.67-6.06-8.06-6.06-13.2V22.2c0-5.14,2.02-9.54,6.06-13.2,4.04-3.67,9.15-5.49,15.32-5.49h16.31c6.05,0,11.05,1.83,14.99,5.49,3.94,3.67,5.91,8.06,5.91,13.2v49.7Zm-49.28-1.73c0,3.55,1.22,6.45,3.64,8.72,2.43,2.27,5.41,3.4,8.96,3.4h14.87c3.54,0,6.53-1.13,8.96-3.4,2.43-2.27,3.64-5.18,3.64-8.72V23.93c0-3.54-1.21-6.45-3.64-8.72-2.43-2.27-5.41-3.4-8.96-3.4h-14.87c-3.55,0-6.53,1.13-8.96,3.4-2.43,2.27-3.64,5.18-3.64,8.72v46.23Z"/>
+            <path class="cls-3" d="m617.71,86.47c0,2.27-1.1,3.41-3.29,3.41h-2.57c-2.27,0-3.41-1.14-3.41-3.41V7.57c0-2.31,1.14-3.46,3.41-3.46h2.57c2.19,0,3.29,1.16,3.29,3.46v78.91Z"/>
+            <path class="cls-3" d="m666.33,86.47c0,2.27-1.14,3.41-3.41,3.41h-2.45c-2.23,0-3.35-1.14-3.35-3.41V12.46h-20.01c-2.23,0-3.34-1.11-3.34-3.34v-1.55c0-2.31,1.11-3.46,3.34-3.46h48.03c2.15,0,3.22,1.16,3.22,3.46v1.55c0,2.23-1.08,3.34-3.22,3.34h-18.82v74.01Z"/>
+            <path class="cls-3" d="m761.72,71.9c0,5.14-1.97,9.54-5.91,13.2-3.94,3.67-8.94,5.49-14.99,5.49h-15.77c-6.17,0-11.29-1.83-15.35-5.49-4.06-3.66-6.09-8.06-6.09-13.2V7.57c0-2.31,1.16-3.46,3.47-3.46h2.45c2.27,0,3.41,1.16,3.41,3.46v62.6c0,3.5,1.21,6.4,3.61,8.69,2.41,2.29,5.37,3.43,8.87,3.43h14.39c3.55,0,6.53-1.13,8.96-3.4,2.43-2.27,3.64-5.18,3.64-8.72V7.57c0-2.31,1.11-3.46,3.35-3.46h2.57c2.27,0,3.41,1.16,3.41,3.46v64.33Z"/>
+            <path class="cls-3" d="m781.62,67.24c0-2.11,1.13-3.17,3.4-3.17h2.87c2.03,0,3.05,1.02,3.05,3.05v3.7c0,3.34,1.42,6.09,4.27,8.24,2.85,2.15,6.36,3.23,10.54,3.23h9.86c4.5,0,8.17-.99,11.02-2.99,2.85-1.99,4.27-4.78,4.27-8.36v-5.32c0-1.63-.86-3.2-2.57-4.69-1.71-1.5-3.93-2.87-6.66-4.12-2.73-1.25-5.74-2.54-9.05-3.85-3.31-1.31-6.61-2.77-9.91-4.36-3.31-1.59-6.32-3.31-9.05-5.17-2.73-1.85-4.95-4.09-6.66-6.72-1.71-2.63-2.57-5.5-2.57-8.6v-7.82c0-4.54,1.9-8.47,5.71-11.79,3.8-3.33,8.59-4.99,14.36-4.99h11.11c6.41,0,11.69,1.76,15.83,5.29,4.14,3.53,6.21,7.76,6.21,12.7v4.66c0,2.35-1.1,3.52-3.29,3.52h-2.45c-2.27,0-3.41-1.01-3.41-3.05v-3.4c0-3.35-1.31-6.08-3.94-8.21-2.63-2.13-5.89-3.19-9.8-3.19h-8.9c-3.46,0-6.35.96-8.66,2.87-2.31,1.91-3.46,4.34-3.46,7.29v5.55c0,2.07.86,4.02,2.57,5.85,1.71,1.83,3.92,3.46,6.63,4.9,2.71,1.43,5.71,2.84,9.02,4.21,3.31,1.38,6.61,2.8,9.92,4.27,3.31,1.47,6.31,3.01,9.02,4.63,2.71,1.61,4.92,3.53,6.63,5.76,1.71,2.23,2.57,4.62,2.57,7.17v8.3c0,5.34-2.18,9.67-6.54,12.99-4.36,3.33-10,4.99-16.93,4.99h-11.41c-6.89,0-12.54-1.83-16.96-5.5-4.42-3.66-6.63-8.06-6.63-13.2v-4.66Z"/>
+            <path class="cls-4" d="m855.05,85.47c0-3.06,2.8-5.72,5.99-5.72s5.86,2.66,5.86,5.72-2.66,5.86-5.86,5.86-5.99-2.66-5.99-5.86"/>
+            <path class="cls-4" d="m880.61,90.13V31.95h-10.65v-6.12h10.65v-5.86c0-12.65,6.79-19.97,17.44-19.97,3.19,0,6.12.53,8.65,2l-2.13,5.72c-1.6-.93-3.33-1.46-5.86-1.46-7.32,0-11.05,5.06-11.05,13.71v5.86h13.05v6.12h-13.05v58.18h-7.05Zm31.16-79.75c0-2.93,2.53-5.19,5.32-5.19,2.93,0,5.33,2.26,5.33,5.19s-2.4,5.32-5.33,5.32-5.32-2.4-5.32-5.32m1.86,15.44h6.92v64.3h-6.92V25.83Z"/>
+          </svg>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="nav">
+          <a href="#platform">Platform</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#resources">Resources</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <!-- Right side - Login and Language -->
+        <div class="header-right">
+          <a href="/login" class="login-btn">Log in</a>
+          <div class="lang-switcher">
+            <a href="../">FI</a>
+            <span>|</span>
+            <a href="./">EN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="content">
+    <!-- Hero Section (CHANGE 1: Two-column layout with hero image) -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <h1>Secure Digital Signing<br>Made Simple</h1>
+            <p class="hero-subtitle">
+              Allekirjoitus.fi is a flexible e-signature platform for businesses of all sizes. Strong authentication via Finnish Bank ID and Mobile ID, customizable workflows, and full API access.
+            </p>
+            <a href="#contact" class="btn-outline">Contact Us</a>
+          </div>
+          <div class="hero-image">
+            <img src="assets/photos/01_phone_signing_hero.png" alt="Allekirjoitus mobile signing">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Explainer Section -->
+    <section id="what" class="section section-white" style="padding-bottom:2rem;">
+      <div class="container">
+        <h2 class="section-title">Sign Documents Digitally. Verify Identity Securely.</h2>
+        <p class="section-lead">
+          You send a document. Your signer authenticates with their own bank credentials - no account, no app, no registration. You receive a sealed PDF with embedded proof of identity, valid for decades.
+        </p>
+
+        <!-- Send / Sign / Done Flow (CHANGE 2: Brand icons instead of number circles) -->
+        <div class="process-flow">
+          <div class="process-step">
+            <img src="assets/icons/01_contract_handshake.png" alt="" class="process-icon-img">
+            <h3>Send</h3>
+            <p>Upload documents and add signers - from the portal or through your API</p>
+          </div>
+          <div class="process-arrow">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </div>
+          <div class="process-step">
+            <img src="assets/icons/05_secure_signing.png" alt="" class="process-icon-img">
+            <h3>Sign</h3>
+            <p>Signers authenticate with their own bank credentials or national eID</p>
+          </div>
+          <div class="process-arrow">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </div>
+          <div class="process-step">
+            <img src="assets/icons/04_verified_process.png" alt="" class="process-icon-img">
+            <h3>Done</h3>
+            <p>Receive a sealed PDF - verifiable in Adobe Reader, offline, forever</p>
+          </div>
+        </div>
+
+        <!-- Key Points -->
+        <div class="key-points">
+          <div class="key-point">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Zero friction for signers - no accounts, no apps, no registration</span>
+          </div>
+          <div class="key-point">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>All Nordic-Baltic eIDs supported - Finnish Bank IDs, Swedish BankID, Smart-ID, and more</span>
+          </div>
+          <div class="key-point">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Self-contained PAdES documents - verifiable offline, no vendor lock-in</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Logos Section (CHANGE 3: Moved from after Technical Assurance to after Service Explainer) -->
+    <section id="clients" class="section section-white" style="padding-top:1.5rem;padding-bottom:2.5rem;">
+      <div class="container">
+        <div class="client-logos">
+          <p class="client-logos-heading">Trusted by</p>
+          <div class="client-logos-grid">
+            <div class="client-logo">
+              <img src="assets/logos/LaTaplogo1_RGB.png" alt="LähiTapiola">
+            </div>
+            <div class="client-logo">
+              <img src="assets/logos/aktia-logo-green-rgb-download.png" alt="Aktia">
+            </div>
+            <div class="client-logo">
+              <img src="assets/logos/KPMG-blue-logo-RGB-logo_white-background-279.jpg" alt="KPMG">
+            </div>
+            <div class="client-logo">
+              <img src="assets/logos/keyloop.png" alt="Keyloop">
+            </div>
+            <div class="client-logo">
+              <img src="assets/logos/Fennia_Logotype_Black_RGB.png" alt="Fennia">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enterprise Platform Capabilities Section (CHANGE 4: New copy, icons, no bordered cards) -->
+    <section id="platform" class="section section-gray">
+      <div class="container">
+        <h2 class="section-title">Platform Capabilities</h2>
+
+        <div class="feature-grid-v2">
+          <div class="feature-item-v2">
+            <img src="assets/icons/01_contract_handshake.png" alt="" class="feature-icon-v2">
+            <div class="feature-content-v2">
+              <h3>Automate Your Workflows</h3>
+              <p>Connect signing to your existing systems through our API. Contracts flow automatically from creation to archive.</p>
+              <ul>
+                <li>API and webhook integration</li>
+                <li>Auto-archive to your document management</li>
+                <li>Generate documents from your own data</li>
+              </ul>
+            </div>
+          </div>
+          <div class="feature-item-v2">
+            <img src="assets/icons/03_global_security.png" alt="" class="feature-icon-v2">
+            <div class="feature-content-v2">
+              <h3>Enterprise Security</h3>
+              <p>Every signer verified, every department with its own rules.</p>
+              <ul>
+                <li>Single Sign-On via Microsoft Entra ID</li>
+                <li>Configurable authentication per department</li>
+                <li>Full eIDAS compliance (AES, SES, QES)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="feature-item-v2">
+            <img src="assets/icons/06_international_trust.png" alt="" class="feature-icon-v2">
+            <div class="feature-content-v2">
+              <h3>Your Brand, Not Ours</h3>
+              <p>Your signatories see your company at every step.</p>
+              <ul>
+                <li>Custom domain and branded portal</li>
+                <li>Your logo on emails, notifications, and signed PDFs</li>
+                <li>Per-business-unit branding</li>
+              </ul>
+            </div>
+          </div>
+          <div class="feature-item-v2">
+            <img src="assets/icons/05_secure_signing.png" alt="" class="feature-icon-v2">
+            <div class="feature-content-v2">
+              <h3>Smart Forms</h3>
+              <p>Collect data and get it signed in one flow.</p>
+              <ul>
+                <li>Custom forms embedded on your website</li>
+                <li>Conditional logic and multi-language support</li>
+                <li>Data flows directly to your backend</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section section-white">
+      <div class="container">
+        <h2 class="section-title">Pricing and Tiers</h2>
+
+        <!-- Enterprise Tier -->
+        <div class="tier-block" style="margin-bottom:2.5rem;">
+          <div class="tier-header-row">
+            <h3>Enterprise Tier</h3>
+            <div class="tier-price-tag">€275<span>/month</span></div>
+          </div>
+          <p class="tier-subtitle">For organizations with advanced signing needs, system integrations, and high-volume workflows.</p>
+
+          <div class="tier-columns">
+            <div class="tier-col">
+              <h4>What's Included</h4>
+              <ul>
+                <li>Unlimited users with SSO</li>
+                <li>Full API & webhook access</li>
+                <li>Custom branding & domains</li>
+                <li>Configurable workflows & online forms</li>
+                <li>90-day retention (configurable up to 365 days)</li>
+              </ul>
+            </div>
+            <div class="tier-col">
+              <h4>Transaction Pricing</h4>
+              <table>
+                <tr>
+                  <td>Advanced Electronic Signature (AES)</td>
+                  <td>€0.80</td>
+                </tr>
+                <tr>
+                  <td>Simple Electronic Signature (SES)</td>
+                  <td>€0.65</td>
+                </tr>
+                <tr>
+                  <td>Qualified Electronic Signature (QES)</td>
+                  <td>€0.95</td>
+                </tr>
+                <tr>
+                  <td>SMS Message</td>
+                  <td>€0.10</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- Signature types detail -->
+          <div class="sig-additional-grid" style="margin-top:1.5rem;">
+            <div class="sig-additional-card sig-default-card">
+              <h4>Advanced Electronic Signature (AES)</h4>
+              <p>The de facto standard for legally binding agreements in Finland. Signers authenticate via Finnish Bank IDs, Mobile ID, or other Nordic-Baltic eIDs.</p>
+              <div class="sig-card-footer default">Included by default in all tiers</div>
+            </div>
+            <div class="sig-additional-card">
+              <h4>Simple Electronic Signature (SES)</h4>
+              <p>Light authentication via SMS OTP, Email OTP, or drawn signature (InkSign). For lower-risk scenarios: internal approvals, delivery confirmations, B2C acknowledgments.</p>
+              <div class="sig-card-footer addon">Configurable add-on</div>
+            </div>
+            <div class="sig-additional-card">
+              <h4>Qualified Electronic Signature (QES)</h4>
+              <p>Highest assurance under EU eIDAS via Smart-ID or Finnish ID card. Equivalent to handwritten signature across all EU member states. For cross-border, regulated industries, and financial services.</p>
+              <div class="sig-card-footer addon">Configurable add-on</div>
+            </div>
+          </div>
+
+          <div class="tier-actions">
+            <a href="#contact" class="btn-outline-sm">Contact Us</a>
+            <a href="https://www.skidsolutions.eu/price-list/" target="_blank" class="btn-text-link">See full price list at skidsolutions.eu &#8594;</a>
+          </div>
+        </div>
+
+        <!-- Basic Tier -->
+        <div class="basic-tier-block">
+          <div class="basic-tier-header">
+            <h3>Basic Tier</h3>
+            <p>For small teams that need a ready-to-use signing portal with no setup. Fixed packages, standard workflow, AES signing included.</p>
+          </div>
+
+          <div class="basic-includes-bar">
+            <span>AES signing included</span>
+            <span>Bank ID / Mobile ID</span>
+            <span>Web portal</span>
+            <span>SMS retrieval included</span>
+            <span>90-day archive</span>
+          </div>
+
+          <div class="basic-packages">
+            <div class="basic-pkg">
+              <h4>S Package</h4>
+              <div class="pkg-price">€15<span>/mo</span></div>
+              <p class="pkg-detail">10 Signature Requests/mo<br>1 user</p>
+              <a href="#contact" class="btn-outline-sm">Contact Us</a>
+            </div>
+            <div class="basic-pkg">
+              <h4>M Package</h4>
+              <div class="pkg-price">€45<span>/mo</span></div>
+              <p class="pkg-detail">35 Signature Requests/mo<br>Up to 5 users</p>
+              <a href="#contact" class="btn-outline-sm">Contact Us</a>
+            </div>
+            <div class="basic-pkg">
+              <h4>L Package</h4>
+              <div class="pkg-price">€85<span>/mo</span></div>
+              <p class="pkg-detail">80 Signature Requests/mo<br>Up to 10 users</p>
+              <a href="#contact" class="btn-outline-sm">Contact Us</a>
+            </div>
+          </div>
+
+          <p class="basic-tier-footer">Additional Signature Requests: €1.50 each. All prices VAT 0%.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SK Credibility Section -->
+    <section class="sk-credibility">
+      <div class="container">
+        <div class="sk-credibility-inner">
+          <div class="sk-credibility-text">
+            <h2>Backed by SK ID Solutions</h2>
+            <p>Founded in 2001, SK ID Solutions AS is an EU-qualified trust service provider that operates national-level digital identity infrastructure across the Baltics. As the provider of market-leading Smart-ID and Mobile-ID, we deliver secure authentication and electronic signatures for nearly 3.8 million users and over 1,000 organizations. In October 2025, we proudly took over the Telia Sign platform, ensuring seamless continuity and ongoing reliability for all existing and new customers.</p>
+          </div>
+          <div class="sk-stats">
+            <div class="sk-stat">
+              <div class="sk-stat-value">2001</div>
+              <div class="sk-stat-label">Founded</div>
+            </div>
+            <div class="sk-stat">
+              <div class="sk-stat-value">1,000+</div>
+              <div class="sk-stat-label">Organizations served</div>
+            </div>
+            <div class="sk-stat">
+              <div class="sk-stat-value">3.8M+</div>
+              <div class="sk-stat-label">Users across the Baltics</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources & FAQ -->
+    <section id="resources" class="section section-white">
+      <div class="container">
+        <h2 class="section-title">Resources</h2>
+
+        <!-- Document Downloads -->
+        <div class="resources-grid">
+          <div class="resource-card">
+            <div class="resource-card-header">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <h3>User Manual</h3>
+            </div>
+            <p>Instructions for using the Allekirjoitus.fi service</p>
+            <div class="resource-buttons">
+              <a href="https://allekirjoitus.fi/wp-content/uploads/2026/03/Allekirjoitus_User_Manual_FI_02.2026.pdf" class="btn-resource" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download (FI)
+              </a>
+              <a href="https://allekirjoitus.fi/wp-content/uploads/2026/03/Allekirjoitus_User_Manual_ENG_02.2026.pdf" class="btn-resource" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download (ENG)
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-card-header">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+              <h3>Terms and Conditions</h3>
+            </div>
+            <p>Allekirjoitus.fi service terms and conditions</p>
+            <div class="resource-buttons">
+              <a href="https://allekirjoitus.fi/wp-content/uploads/2026/03/Allekirjoitus_fi_Service_Terms_and_Conditions_FI.pdf" class="btn-resource" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download (PDF)
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-card-header">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <h3>Developer Resources</h3>
+            </div>
+            <p>REST API reference, Webhooks, and integration guides</p>
+            <div class="resource-buttons">
+              <a href="https://apidoc.allekirjoitus.fi/" class="btn-resource" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                API Documentation
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ - Collapsible -->
+        <div id="faq" class="faq-collapsible" style="margin-top:3rem;">
+          <div class="faq-toggle" onclick="toggleFaqSection(this)">
+            <h3>Frequently Asked Questions</h3>
+            <span class="faq-toggle-icon">+</span>
+          </div>
+          <div class="faq-body">
+            <div>
+              <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>Is the signature legally binding and eIDAS compliant?</span>
+                  <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                  <p>Yes. The service supports Advanced Electronic Signatures (AES), Simple Electronic Signatures (SES), and Qualified Electronic Signatures (QES) - all compliant with EU eIDAS Regulation. AES via Finnish Bank ID is the standard for most Nordic commercial contracts. QES via Smart-ID or Finnish ID card is available for situations requiring the highest legal assurance, such as cross-border agreements and regulated industries.</p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>How is personal data handled (GDPR)?</span>
+                  <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                  <p>Unlike many consumer services, we operate strictly as the Data Processor acting on your instructions. You remain the Data Controller and retain full ownership of your customer data. We do not use your contract data for our own purposes.</p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>Can the signatures be verified independently?</span>
+                  <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                  <p>Yes. All signed documents follow the PAdES standard. You can verify the signature, seal, and timestamp offline using Adobe Acrobat Reader, even if you stop using our service.</p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>Can we integrate Allekirjoitus.fi with our own systems?</span>
+                  <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                  <p>Yes. The Enterprise Tier provides full REST API access. You can trigger signing requests, manage workflows, and retrieve signed files programmatically. We also support Webhooks for real-time status updates.</p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>What is the difference between AES and SES?</span>
+                  <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                  <p><strong>Advanced Electronic Signature (AES):</strong> Strong authentication via Bank IDs or Mobile ID. The standard for all legally binding agreements. €0.80/signatory.</p>
+                  <p><strong>Simple Electronic Signature (SES):</strong> Light authentication via SMS OTP, Email OTP, or drawn signature. For lower-risk scenarios such as internal approvals and delivery confirmations. €0.65/signatory. Enterprise Tier only.</p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>Is this a long-term archiving solution?</span>
+                  <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                  <p>No. Allekirjoitus.fi is a signing pipeline, not a permanent archive. Documents are retained for 90 days (configurable up to 365 days for Enterprise). You must transfer signed documents to your own storage or use our API to export them automatically.</p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                  <span>Where is the data hosted?</span>
+                  <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                  <p>The service is hosted on Microsoft Azure infrastructure located within the European Union, ensuring data residency compliance.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section (CHANGE 9: Illustration added) -->
+    <section id="contact" class="section section-dark">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h2>Get Started</h2>
+            <p>
+              Tell us about your signing needs. We'll configure the right solution.
+            </p>
+            <p>
+              <strong>SK ID Solutions AS</strong><br>
+              Pärnu mnt 141, 11314 Tallinn, Estonia (Delta Plaza, 5th floor)
+            </p>
+            <p style="margin-top:1rem;">
+              For customer support, please contact<br>
+              <a href="mailto:support@allekirjoitus.fi" style="color:var(--allekirjoitus-orange);font-weight:500;">support@allekirjoitus.fi</a>
+            </p>
+            <img src="assets/illustrations/01_man_laptop_signing.png" alt="Digital signing illustration" style="max-width:320px;margin-top:1.5rem;opacity:0.9;">
+          </div>
+
+          <div class="contact-form-wrapper">
+            <form class="contact-form">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+              </div>
+              <button type="submit" class="btn-outline-contact">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Copyright © 2026 Allekirjoitus.fi</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleFaqSection(toggle) {
+      var section = toggle.parentElement;
+      section.classList.toggle('open');
+    }
+
+    function toggleAccordion(header) {
+      const item = header.parentElement;
+      const isActive = item.classList.contains('active');
+
+      // Close all other items
+      document.querySelectorAll('.accordion-item').forEach(function(el) {
+        el.classList.remove('active');
+      });
+
+      // Toggle current item
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
